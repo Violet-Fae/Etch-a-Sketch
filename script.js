@@ -1,12 +1,13 @@
 const container = document.querySelector('#container')
+const cellButton = document.querySelector('#cellButton')
 
 const containerSize = 800
-const cellCount = 40
+var cellCount = 40
 
 container.style.height = `${containerSize}px`
 container.style.width = `${containerSize}px`
 
-function createCells2(cells) {
+function createCells(cells) {
   for (i = 0; i < cells; i++) {
     const column = document.createElement('div')
     container.appendChild(column)
@@ -27,9 +28,11 @@ function createCells2(cells) {
   }
 }
 
-function highlight(event) {
-  event.target
-}
+cellButton.addEventListener('click', () => {
+  cellCount = prompt('Input new cell count')
+  container.replaceChildren()
+  createCells(cellCount)
+})
 
 //createCells()
-createCells(cellCount)
+//createCells(cellCount)
